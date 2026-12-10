@@ -102,7 +102,8 @@ function structuredData(description: string): string | null {
         description,
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Any",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        // Free to start; paid templates are priced in kyat on their own pages.
+        offers: { "@type": "Offer", price: "0", priceCurrency: "MMK" },
         publisher: { "@id": `${origin}/#organization` },
       },
     ],
@@ -258,7 +259,11 @@ export default async function HomePage() {
           </div>
           <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {showcase.map((tp) => (
-              <Link key={tp.id} href={local(`/templates/${tp.slug}`)} className="group block rounded-xl">
+              <Link
+                key={tp.id}
+                href={local(`/templates/${tp.slug}`)}
+                className="group block rounded-xl"
+              >
                 <div className="transition-transform duration-500 group-hover:-translate-y-1">
                   <TemplatePreview
                     slug={tp.slug}

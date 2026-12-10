@@ -72,6 +72,19 @@ export type Motif =
 
 const illustrationFor = (slug: string) => `/brand/illustrations/${slug}.webp`;
 
+/** Templates drawn without a composed illustration (supabase/tests/templates.test.mts keeps this honest). */
+export const TEMPLATES_WITHOUT_ILLUSTRATION = new Set(["blank", "night-garden"]);
+
+/**
+ * The picture a shared link to a template's public page shows (1200×800 webp),
+ * or null when the template has none and the site's default picture is used.
+ */
+export function templateShareImage(slug: string): string | null {
+  return slug in templates && !TEMPLATES_WITHOUT_ILLUSTRATION.has(slug)
+    ? illustrationFor(slug)
+    : null;
+}
+
 type Locale = "en" | "my";
 
 /** Each design opens the way its object would: a postcard in an envelope, a certificate as a scroll. */

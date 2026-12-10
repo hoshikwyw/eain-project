@@ -897,7 +897,8 @@
       "reply": "Replies",
       "replyText": "They can answer, no account needed"
     },
-    "paidNote": "A paid template. Pay by KBZPay or WavePay and we unlock it for your account."
+    "paidNote": "A paid template. Pay by KBZPay or WavePay and we unlock it for your account.",
+    "breadcrumbHome": "Home"
   },
   "auth": {
     "signupIntro": "An account keeps your gifts, gives each one a private link, and shows you when it is opened.",

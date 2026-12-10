@@ -11,9 +11,16 @@ import { Button } from "@/components/ui/button";
 import { CapsLabel } from "@/components/ui/caps-label";
 import { Chip } from "@/components/ui/chip";
 import { loadTemplateCards } from "@/features/gifts/template-cards";
-import { getTemplateStyle, isAvailableTemplate, templates } from "@/features/gifts/templates";
+import {
+  getTemplateStyle,
+  isAvailableTemplate,
+  templateShareImage,
+  templates,
+} from "@/features/gifts/templates";
+import { localizedPath } from "@/i18n/public-urls";
 import { track } from "@/lib/analytics";
 import { isSupabaseConfigured } from "@/lib/env";
+import { absolute, jsonLd, publicPageMeta, siteOrigin } from "@/lib/seo";
 
 type Props = PageProps<"/templates/[slug]">;
 
@@ -39,9 +46,72 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await loadPage(slug, await pageLocale());
   if (!data) return {};
   const t = await getTranslations("templatePage");
+  const base = await publicPageMeta();
+  const picture = templateShareImage(slug);
   return {
+    ...base,
     title: t("pageTitle", { name: data.card.name }),
     description: data.card.description,
+    // A shared link shows the template's own scene instead of the site's picture.
+    openGraph: picture
+      ? {
+          ...base.openGraph,
+          images: [{ url: picture, width: 1200, height: 800, alt: data.card.name }],
+        }
+      : base.openGraph,
+  };
+}
+
+/**
+ * What the page is, for search engines (schema.org): the template as a
+ * product with its price in kyat (free templates at 0; templates bought with
+ * points have no money price, so no offer) and where it sits on the site.
+ */
+function structuredData(p: {
+  slug: string;
+  locale: "en" | "my";
+  name: string;
+  description: string | null;
+  priceMmk: number | null;
+  home: string;
+  library: string;
+}) {
+  const origin = siteOrigin();
+  if (!origin) return null;
+  const at = (path: string) => absolute(origin, localizedPath(path, p.locale));
+  const url = at(`/templates/${p.slug}`);
+  const picture = templateShareImage(p.slug);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        name: p.name,
+        description: p.description ?? undefined,
+        url,
+        image: picture ? absolute(origin, picture) : undefined,
+        brand: { "@type": "Brand", name: "Eain" },
+        category: "Digital greeting card template",
+        offers:
+          p.priceMmk === null
+            ? undefined
+            : {
+                "@type": "Offer",
+                price: p.priceMmk,
+                priceCurrency: "MMK",
+                availability: "https://schema.org/InStock",
+                url,
+              },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: p.home, item: at("/") },
+          { "@type": "ListItem", position: 2, name: p.library, item: at("/templates") },
+          { "@type": "ListItem", position: 3, name: p.name, item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -69,9 +139,21 @@ export default async function TemplatePage({ params }: Props) {
   ]);
   const style = getTemplateStyle(slug);
   const sectionCount = templates[slug]!.defaultSections(locale).length;
+  const structured = structuredData({
+    slug,
+    locale,
+    name: card.name,
+    description: card.description,
+    priceMmk: card.paidOnly ? card.priceMmk : card.isPremium ? null : 0,
+    home: t("breadcrumbHome"),
+    library: t("back"),
+  });
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-10 sm:py-12">
+      {structured && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
+      )}
       <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
         {/* What it is, and how to start */}
         <div className="flex flex-col gap-7 lg:sticky lg:top-24">

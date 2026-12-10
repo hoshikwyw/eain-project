@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { getLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import type { Locale } from "@/i18n/config";
-import { PUBLIC_PATH_HEADER, localizedPath } from "@/i18n/public-urls";
+import { publicPageMeta } from "@/lib/seo";
 
 /**
  * Every public page names its own address as canonical and points search
@@ -14,23 +11,7 @@ import { PUBLIC_PATH_HEADER, localizedPath } from "@/i18n/public-urls";
  * the canonical of /templates.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const path = (await headers()).get(PUBLIC_PATH_HEADER);
-  if (!path) return {};
-  const locale = (await getLocale()) as Locale;
-  const self = localizedPath(path, locale);
-  return {
-    alternates: {
-      canonical: self,
-      languages: { my: path, en: localizedPath(path, "en"), "x-default": path },
-    },
-    openGraph: {
-      siteName: "Eain",
-      type: "website",
-      url: self,
-      locale: locale === "my" ? "my_MM" : "en_US",
-      alternateLocale: locale === "my" ? ["en_US"] : ["my_MM"],
-    },
-  };
+  return publicPageMeta();
 }
 
 export default function MarketingLayout({ children }: LayoutProps<"/">) {

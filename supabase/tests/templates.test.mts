@@ -9,7 +9,9 @@
  */
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { existsSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { TEMPLATES_WITHOUT_ILLUSTRATION, templates } from "../../features/gifts/templates.ts";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -151,5 +153,48 @@ describe("an address per language", () => {
     const res = await fetch(`${site}/en/dashboard`, { redirect: "manual" });
     assert.equal(res.status, 307);
     assert.match(res.headers.get("location") ?? "", /\/dashboard$/);
+  });
+});
+
+describe("what search engines and link previews read", () => {
+  const ld = (html: string) =>
+    [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) =>
+      JSON.parse(m[1]),
+    );
+
+  it("describes a paid template as a product priced in kyat, with breadcrumbs", async () => {
+    const html = await (await fetch(`${site}/en/templates/wedding-invitation`)).text();
+    const graph = ld(html).flatMap((d) => d["@graph"] ?? [d]);
+    const product = graph.find((x) => x["@type"] === "Product");
+    assert.ok(product, "a Product");
+    assert.equal(product.offers?.priceCurrency, "MMK");
+    assert.ok(product.offers.price > 0, "its kyat price");
+    const crumbs = graph.find((x) => x["@type"] === "BreadcrumbList");
+    assert.equal(crumbs?.itemListElement?.length, 3);
+    assert.match(crumbs.itemListElement[2].item, /\/en\/templates\/wedding-invitation$/);
+  });
+
+  it("gives every public page a preview picture, a template its own scene", async () => {
+    const image = (html: string) => /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1];
+    assert.match(image(await (await fetch(`${site}/`)).text()) ?? "", /\/opengraph-image\.png$/);
+    assert.match(
+      image(await (await fetch(`${site}/templates/wedding-invitation`)).text()) ?? "",
+      /\/brand\/illustrations\/wedding-invitation\.webp$/,
+    );
+  });
+
+  it("keeps sign-in pages out of search, and lets crawlers see that", async () => {
+    const html = await (await fetch(`${site}/auth/login`)).text();
+    assert.match(html, /<meta name="robots" content="noindex/);
+    const robots = await (await fetch(`${site}/robots.txt`)).text();
+    assert.ok(!robots.includes("Disallow: /auth"), "sign-in pages are not blocked");
+    assert.ok(robots.includes("Disallow: /dashboard\n"), "bare /dashboard is covered");
+  });
+
+  it("has an illustration for every template that does not say it has none", async () => {
+    for (const slug of Object.keys(templates)) {
+      const file = `public/brand/illustrations/${slug}.webp`;
+      assert.equal(existsSync(file), !TEMPLATES_WITHOUT_ILLUSTRATION.has(slug), file);
+    }
   });
 });

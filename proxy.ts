@@ -61,12 +61,16 @@ export async function proxy(request: NextRequest) {
   const english = withoutEnglishPrefix(pathname);
   if (english !== null) {
     // Only public pages have an English address; anything else drops the prefix.
-    if (!isPublicPath(english)) return NextResponse.redirect(new URL(english + search, request.url));
+    if (!isPublicPath(english))
+      return NextResponse.redirect(new URL(english + search, request.url));
     const url = request.nextUrl.clone();
     url.pathname = english;
-    const response = NextResponse.rewrite(url, { request: { headers: publicHeaders(request, "en", english) } });
+    const response = NextResponse.rewrite(url, {
+      request: { headers: publicHeaders(request, "en", english) },
+    });
     // The rest of the site (dashboard, editor) follows the language the visitor came in with.
-    if (request.cookies.get(LOCALE_COOKIE)?.value !== "en") response.cookies.set(LOCALE_COOKIE, "en", LOCALE_COOKIE_OPTIONS);
+    if (request.cookies.get(LOCALE_COOKIE)?.value !== "en")
+      response.cookies.set(LOCALE_COOKIE, "en", LOCALE_COOKIE_OPTIONS);
     return response;
   }
   if (isPublicPath(pathname)) {

@@ -6,6 +6,7 @@ import { StalePageRecovery } from "@/components/layout/stale-page-recovery";
 import { ThemeProvider } from "@/components/settings/theme-provider";
 import { AppToaster } from "@/components/ui/app-toaster";
 import { appMode } from "@/lib/app-mode";
+import { defaultShareImage } from "@/lib/seo";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
@@ -43,7 +44,12 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("seoDescription"),
     applicationName: "Eain",
     keywords: KEYWORDS,
-    openGraph: { siteName: "Eain", type: "website", locale: locale === "my" ? "my_MM" : "en_US" },
+    openGraph: {
+      siteName: "Eain",
+      type: "website",
+      locale: locale === "my" ? "my_MM" : "en_US",
+      images: [defaultShareImage(t("seoTitle"))],
+    },
     twitter: { card: "summary_large_image" },
     // The admin console is never for search engines. Private pages on the
     // user site are kept out by robots.txt and by their own layouts.
