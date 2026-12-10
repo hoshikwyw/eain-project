@@ -51,11 +51,14 @@ const nextConfig: NextConfig = {
       { source: "/r/:path*", headers: giftPageHeaders },
       { source: "/scenes/:path*", headers: scenePageHeaders },
       { source: "/media/:path*", headers: mediaHeaders },
+      { source: "/avatar/:path*", headers: mediaHeaders },
     ];
   },
   async rewrites() {
-    if (!supabaseUrl) return [];
-    return [{ source: "/media/:path*", destination: `${supabaseUrl}/storage/v1/:path*` }];
+    // Google profile photos come through this site too (features/profile/avatar.ts).
+    const avatars = [{ source: "/avatar/g/:path*", destination: "https://lh3.googleusercontent.com/:path*" }];
+    if (!supabaseUrl) return avatars;
+    return [{ source: "/media/:path*", destination: `${supabaseUrl}/storage/v1/:path*` }, ...avatars];
   },
 };
 

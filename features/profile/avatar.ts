@@ -71,10 +71,20 @@ export function parseGeneratedAvatar(value: string | null | undefined): Generate
  * stays the same when the name changes. Photo URLs must be https; anything
  * else falls back to the default picture.
  */
+/**
+ * Google profile photos are fetched through this site (/avatar/g/..., see
+ * next.config.ts) so a browser on a network that blocks or throttles
+ * googleusercontent.com still shows them. Other hosts are left as they are.
+ */
+export function proxiedPhoto(url: string): string {
+  const m = /^https:\/\/lh\d\.googleusercontent\.com\/(.+)$/.exec(url);
+  return m ? `/avatar/g/${m[1]}` : url;
+}
+
 export function resolveAvatar(value: string | null | undefined, userId: string): Avatar {
   const generated = parseGeneratedAvatar(value);
   if (generated) return generated;
-  if (value && /^https:\/\//.test(value)) return { kind: "photo", src: value };
+  if (value && /^https:\/\//.test(value)) return { kind: "photo", src: proxiedPhoto(value) };
   return { kind: "generated", variant: DEFAULT_VARIANT, palette: DEFAULT_PALETTE, seed: userId };
 }
 

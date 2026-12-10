@@ -52,9 +52,14 @@ describe("avatar value", () => {
     assert.deepEqual(resolveAvatar(null, id), fallback);
     assert.deepEqual(resolveAvatar("boring:nope", id), fallback);
     assert.deepEqual(resolveAvatar("http://insecure.example/me.png", id), fallback);
+    // Google photos come through this site, so a network that blocks Google's photo host still shows them.
     assert.deepEqual(resolveAvatar("https://lh3.googleusercontent.com/a/x", id), {
       kind: "photo",
-      src: "https://lh3.googleusercontent.com/a/x",
+      src: "/avatar/g/a/x",
+    });
+    assert.deepEqual(resolveAvatar("https://photos.example/me.png", id), {
+      kind: "photo",
+      src: "https://photos.example/me.png",
     });
   });
 

@@ -138,6 +138,8 @@ On some networks, Myanmar among them, `*.supabase.co` times out unless the perso
 - "Continue with Google" uses Google's own sign-in library and an ID token; the server finishes the sign-in. No redirect through Supabase.
 - Photos are signed on the server and served from `/media/...` on this site; `next.config.ts` forwards those requests to Supabase storage.
 - The links in confirmation and reset emails open `/auth/confirm` on this site (templates above). This needs custom SMTP, because the default templates link to the Supabase host.
+- Google profile photos are served from `/avatar/g/...` on this site; `next.config.ts` forwards them to `lh3.googleusercontent.com`, so a slow or blocked Google photo host never leaves an empty avatar.
+- Product analytics are sent from the server after the response is finished (`lib/analytics.ts`), so a slow analytics service never delays a page.
 
 `pnpm test:reachability` renders the public, creator and receiver pages and the scripts they load, and fails on any mention of the Supabase host. Run it against production too (see LAUNCH.md). If someone still reports a timeout, ask for the exact address in the error: anything ending in `supabase.co` is a gap to close here; anything else is their connection.
 

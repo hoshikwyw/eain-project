@@ -11,12 +11,16 @@ import {
   Special_Elite,
 } from "next/font/google";
 
-/** Handwriting for playful and letter-style templates. Latin only; Burmese falls back. */
+/**
+ * Handwriting for playful and letter-style templates. Latin only; Burmese
+ * falls back. Not preloaded: only gifts use it, so pages without one skip it.
+ */
 export const caveat = Caveat({
   subsets: ["latin"],
   weight: ["500", "700"],
   variable: "--font-caveat",
   display: "swap",
+  preload: false,
 });
 
 /** Interface text. */

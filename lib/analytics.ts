@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
+import { after } from "next/server";
 
 /**
  * Minimal, privacy-friendly product analytics. Server-side only, so no
@@ -34,19 +35,28 @@ export async function track(
   const distinctId = userId
     ? createHash("sha256").update(`${userId}|${salt}`).digest("base64url").slice(0, 24)
     : "anonymous";
+  const send = async () => {
+    try {
+      await fetch(`${host}/capture/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          api_key: key,
+          event,
+          distinct_id: distinctId,
+          properties: { ...properties, $lib: "eain-server" },
+        }),
+        signal: AbortSignal.timeout(2000),
+      });
+    } catch {
+      // Analytics must never affect the product.
+    }
+  };
+  // Sent after the response, so a slow analytics service never delays a page
+  // or an action. Outside a request (scripts, tests) it is sent right away.
   try {
-    await fetch(`${host}/capture/`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        api_key: key,
-        event,
-        distinct_id: distinctId,
-        properties: { ...properties, $lib: "eain-server" },
-      }),
-      signal: AbortSignal.timeout(2000),
-    });
+    after(send);
   } catch {
-    // Analytics must never affect the product.
+    await send();
   }
 }

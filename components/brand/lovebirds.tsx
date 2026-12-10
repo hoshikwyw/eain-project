@@ -20,6 +20,7 @@ export function Lovebirds({ className, eager }: Props) {
       width={1096}
       height={929}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       decoding="async"
       className={cn("float-slow h-auto w-full select-none", className)}
       draggable={false}
