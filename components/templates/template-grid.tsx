@@ -136,7 +136,7 @@ export function TemplateGrid({
                     {mode === "browse" ? (
                       <Link
                         href={local(`/templates/${template.slug}`)}
-                        className="inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className="inline-flex min-h-11 min-w-11 items-center rounded-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {template.name}
                       </Link>

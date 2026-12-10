@@ -11,7 +11,8 @@
     "login": "Log in",
     "createGift": "Create a Gift",
     "menu": "Menu",
-    "myGifts": "My gifts"
+    "myGifts": "My gifts",
+    "createGiftShort": "Create"
   },
   "invitations": {
     "previewName": "Wedding Invitation",

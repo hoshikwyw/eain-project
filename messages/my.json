@@ -11,7 +11,8 @@
     "login": "အကောင့်ဝင်ရန်",
     "createGift": "လက်ဆောင် ဖန်တီးမယ်",
     "menu": "မီနူး",
-    "myGifts": "ကျွန်ုပ်၏ လက်ဆောင်များ"
+    "myGifts": "ကျွန်ုပ်၏ လက်ဆောင်များ",
+    "createGiftShort": "ဖန်တီးမယ်"
   },
   "invitations": {
     "previewName": "မင်္ဂလာဖိတ်စာ",

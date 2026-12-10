@@ -5,6 +5,9 @@ import { isAvailableTemplate } from "@/features/gifts/templates";
 import { localizedPath } from "@/i18n/public-urls";
 import { isSupabaseConfigured, publicEnv, requireSupabasePublicEnv } from "@/lib/env";
 
+/** Rebuilt at most hourly, so a new or changed template shows up without a deploy. */
+export const revalidate = 3600;
+
 type TemplateRow = { slug: string; updated_at: string };
 
 /** The public template pages: active templates that have a layout in code, with when each last changed. */

@@ -24,7 +24,11 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b glass-bar">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[4.5rem]">
-        <Link href={local("/")} aria-label="Eain" className="flex min-h-11 items-center rounded-lg">
+        <Link
+          href={local("/")}
+          aria-label="Eain"
+          className="flex min-h-11 min-w-11 shrink-0 items-center rounded-lg"
+        >
           <Logo markOnlyOnPhones />
         </Link>
 
@@ -37,7 +41,7 @@ export async function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <LocaleToggle href={otherLanguage} />
           <ThemeToggle />
           <Link
@@ -46,8 +50,12 @@ export async function SiteHeader() {
           >
             {signedIn ? t("myGifts") : t("login")}
           </Link>
-          <Button asChild variant="ink" size="sm" className="px-5">
-            <Link href={local("/templates")}>{t("createGift")}</Link>
+          <Button asChild variant="ink" size="sm" className="px-3.5 sm:px-5">
+            <Link href={local("/templates")}>
+              {/* Small phones (360px wide is common in Myanmar) get the short label so the bar fits. */}
+              <span className="max-[399px]:hidden">{t("createGift")}</span>
+              <span className="min-[400px]:hidden">{t("createGiftShort")}</span>
+            </Link>
           </Button>
         </div>
       </div>
