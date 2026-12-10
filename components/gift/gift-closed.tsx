@@ -52,7 +52,11 @@ export function GiftClosed({
         type="button"
         onClick={onOpen}
         disabled={stage === "opening"}
+        // The picture is a bigger place to tap; the labelled button below is
+        // the same action for keyboards and screen readers, so this one is
+        // out of the tab order and hidden from them.
         tabIndex={-1}
+        aria-hidden="true"
         className="relative flex min-h-80 w-full max-w-sm cursor-pointer items-center justify-center rounded-3xl outline-none disabled:cursor-default"
       >
         <span

@@ -22,6 +22,7 @@
     "test:account": "node --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/account.test.mts",
     "test:guest": "node --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/guest.test.mts",
     "test:templates": "node --import ./supabase/tests/ts-resolve.mjs --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/templates.test.mts",
+    "test:occasions": "node --import ./supabase/tests/ts-resolve.mjs --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/occasions.test.mts",
     "test:styles": "node --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/styles.test.mts",
     "test:email-links": "node --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/email-links.test.mts",
     "test:reachability": "node --test --env-file-if-exists=.env --env-file-if-exists=.env.local supabase/tests/reachability.test.mts",
