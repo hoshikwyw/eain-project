@@ -1,5 +1,6 @@
 import type { Decoration } from "@/features/gifts/templates";
 import { cn } from "@/lib/utils";
+import { srcSetFor } from "@/lib/images";
 
 /**
  * Purely visual pieces of a gift: the illustration, background patterns,
@@ -13,6 +14,9 @@ export function Illustration({ src, className }: { src: string; className?: stri
       {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset, optimiser bypassed on purpose */}
       <img
         src={src}
+        // Phones get the 640 px copy; it is shown at most 18rem wide in a card.
+        srcSet={srcSetFor(src)}
+        sizes="18rem"
         alt=""
         width={1200}
         height={800}

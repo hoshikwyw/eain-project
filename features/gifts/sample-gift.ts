@@ -1,3 +1,4 @@
+import { smallCopy } from "@/lib/images";
 import type { MediaItem, Opening, Section, ThemeVariant } from "./schemas";
 import type { SceneKind } from "./scene";
 import { getTemplateStyle, templates } from "./templates";
@@ -16,22 +17,23 @@ export type SampleGift = {
 const PHOTOS: MediaItem[] = [
   {
     id: "sample-1",
-    url: "/brand/lovebirds.webp",
-    thumbUrl: "/brand/lovebirds.webp",
+    // Sample photos show at most about 312 px wide: the 720 px copy is enough.
+    url: smallCopy("/brand/lovebirds.webp"),
+    thumbUrl: smallCopy("/brand/lovebirds.webp"),
     width: 990,
     height: 906,
   },
   {
     id: "sample-2",
     url: "/brand/bird-pink.webp",
-    thumbUrl: "/brand/bird-pink.webp",
+    thumbUrl: smallCopy("/brand/bird-pink.webp"),
     width: 600,
     height: 773,
   },
   {
     id: "sample-3",
     url: "/brand/bird-blue.webp",
-    thumbUrl: "/brand/bird-blue.webp",
+    thumbUrl: smallCopy("/brand/bird-blue.webp"),
     width: 600,
     height: 731,
   },

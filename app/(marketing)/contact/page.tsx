@@ -75,7 +75,7 @@ export default async function ContactPage() {
       </div>
 
       <div className="mx-auto w-full max-w-60 md:mt-10">
-        <Bird variant="blue" className="float-slow" />
+        <Bird variant="blue" className="float-slow" sizes="15rem" />
       </div>
     </div>
   );

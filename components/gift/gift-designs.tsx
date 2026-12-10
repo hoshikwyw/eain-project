@@ -12,6 +12,7 @@ import {
 import { Sections, isBurmese } from "./gift-sections";
 import { InvitationMotif } from "./motifs";
 import type { Ctx } from "./gift-types";
+import { smallCopy } from "@/lib/images";
 
 /** The design a template asks for, drawn around the gift's sections. */
 export function renderDesign(ctx: Ctx) {
@@ -647,7 +648,8 @@ function Stamp({ src, className }: { src: string; className?: string }) {
         opacity="0.55"
       />
       <image
-        href={src}
+        // The stamp is under 100 px wide: the phone-sized copy is plenty.
+        href={smallCopy(src)}
         x="9"
         y="9"
         width="82"

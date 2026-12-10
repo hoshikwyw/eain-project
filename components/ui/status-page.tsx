@@ -32,7 +32,7 @@ export function StatusPage({ bird = "pair", title, text, children, note, logo, c
       )}
     >
       <div className={bird === "pair" ? "w-full max-w-60" : "w-full max-w-36"}>
-        {bird === "pair" ? <Lovebirds /> : <Bird variant={bird} />}
+        {bird === "pair" ? <Lovebirds /> : <Bird variant={bird} sizes="9rem" />}
       </div>
       <div className="flex flex-col gap-2">
         <PageTitle className="text-balance my:text-wrap">{title}</PageTitle>
