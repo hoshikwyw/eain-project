@@ -650,10 +650,12 @@ function Stamp({ src, className }: { src: string; className?: string }) {
       <image
         // The stamp is under 100 px wide: the phone-sized copy is plenty.
         href={smallCopy(src)}
-        x="9"
-        y="9"
-        width="82"
-        height="58"
+        // The scenes are wide with the people in the lower middle, so the stamp
+        // shows that part about 1.6 times larger instead of the whole scene.
+        x="-24"
+        y="-14"
+        width="148"
+        height="99"
         preserveAspectRatio="xMidYMid slice"
         clipPath={`url(#${clip})`}
       />

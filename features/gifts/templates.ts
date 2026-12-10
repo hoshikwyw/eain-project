@@ -41,7 +41,7 @@ export type TemplateStyle = {
   defaultVariant: ThemeVariant;
   /** Opening animation a new gift starts with. Follows the design. */
   defaultOpening: Opening;
-  /** Composed scene for this template, from scripts/compose-illustrations.mjs. */
+  /** This template's chibi scene (public/brand/illustrations/<slug>.webp, drawn in the template-art project). */
   illustration: string;
   /**
    * Set on templates whose gift is an animation. The receiver sees the

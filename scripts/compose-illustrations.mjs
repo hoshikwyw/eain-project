@@ -8,7 +8,17 @@
  *
  * Usage: node scripts/compose-illustrations.mjs
  * Run scripts/process-brand-images.mjs first when the source art changes.
+ *
+ * RETIRED 2026-12-10: the template illustrations are now chibi scenes drawn in
+ * C:UserskhainVideossprites	emplate-art (render.mjs there, then copy to
+ * public/brand/illustrations as webp and run scripts/make-image-sizes.mjs).
+ * Running this would overwrite them with the old bird pictures, so it stops
+ * unless --force is given.
  */
+if (!process.argv.includes("--force")) {
+  console.error("compose-illustrations.mjs is retired: it would replace the chibi illustrations with birds. See the note at the top.");
+  process.exit(1);
+}
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
