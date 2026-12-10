@@ -128,7 +128,10 @@ export default async function HomePage() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(55%_60%_at_50%_0%,var(--brand-soft),transparent_75%)]"
         />
         <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 pb-20 text-center md:pt-28">
-          <Label center>{t("home.eyebrow")}</Label>
+          <Label center>
+            {/* One flex item, so the gap does not open around the Burmese word. */}
+            <span>{t.rich("home.eyebrow", { my: (word) => <span lang="my">{word}</span> })}</span>
+          </Label>
           <h1 className="mt-8 font-display text-5xl leading-[1.02] font-light tracking-[-0.025em] text-balance sm:text-6xl md:text-7xl lg:text-[5.25rem] my:text-4xl my:leading-[1.5] md:my:text-6xl">
             {t.rich("home.headline", {
               em: (chunks) => (

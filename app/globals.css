@@ -320,6 +320,16 @@
     letter-spacing: 0;
   }
 
+  /*
+   * A Burmese word on an English page (the language switch, the home
+   * eyebrow) uses the phone's own Myanmar font: naming --font-myanmar for
+   * one word would download the whole 150 KB Burmese face. Never name
+   * "Noto Sans Myanmar" here; that is the web font's family name.
+   */
+  html:lang(en) [lang="my"] {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;

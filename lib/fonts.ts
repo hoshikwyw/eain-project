@@ -23,6 +23,16 @@ export const caveat = Caveat({
   preload: false,
 });
 
+/*
+ * Preloading: only Jakarta (27 KB) is preloaded. A preloaded font downloads
+ * at high priority beside the stylesheet, and on weak mobile data the
+ * stylesheet is what holds up the first text: preloading every face (about
+ * 430 KB) put the first text on a phone at 7 to 11 s. The others download
+ * once the page shows text that needs them, and until then the text shows in
+ * a fallback (display: swap). The Myanmar faces carry a unicode-range, so
+ * English pages never fetch them.
+ */
+
 /** Interface text. */
 export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -30,27 +40,37 @@ export const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-/** Wordmark and gift headings. */
+/**
+ * Wordmark and gift headings. Optical size only: the SOFT axis, which nothing
+ * sets, nearly doubled the file (117 KB to 65 KB without it).
+ */
 export const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  axes: ["SOFT", "opsz"],
+  axes: ["opsz"],
+  preload: false,
 });
 
-/** Burmese interface text. Only the myanmar subset is loaded. */
+/**
+ * Burmese interface text. Only the myanmar subset is loaded. One variable
+ * file (150 KB) for every weight: Google serves a single static weight at
+ * 46 KB, but two or more come back as the whole variable file each.
+ */
 export const notoSansMyanmar = Noto_Sans_Myanmar({
   subsets: ["myanmar"],
   variable: "--font-myanmar",
   display: "swap",
+  preload: false,
 });
 
-/** Burmese gift headings. */
+/** Burmese headings. A page fetches only the weights it uses. */
 export const notoSerifMyanmar = Noto_Serif_Myanmar({
   subsets: ["myanmar"],
   weight: ["400", "600", "700"],
   variable: "--font-myanmar-serif",
   display: "swap",
+  preload: false,
 });
 
 /*
