@@ -145,6 +145,8 @@ On some networks, Myanmar among them, `*.supabase.co` times out unless the perso
 
 `pnpm test:reachability` renders the public, creator and receiver pages and the scripts they load, and fails on any mention of the Supabase host. Run it against production too (see LAUNCH.md). If someone still reports a timeout, ask for the exact address in the error: anything ending in `supabase.co` is a gap to close here; anything else is their connection.
 
+`pnpm ux:offline` drives a phone-sized Chrome against the running site (default http://localhost:5173; another with `--base https://...`). It checks that only phone-sized pictures load and stay within budget, that a dropped connection waits and then finishes, and that an opened gift still opens with no signal. It also prints first and repeat visit times on weak mobile data. The service worker checks need a production build (`next start`) and `SUPABASE_SERVICE_ROLE_KEY` to find a published gift; in development they are skipped.
+
 ## Deploy to Vercel
 
 The full pre-launch list, including Supabase settings, environment variables, the keep-alive cron and the production smoke test, is in [LAUNCH.md](LAUNCH.md). Short version:
