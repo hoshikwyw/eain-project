@@ -26,9 +26,17 @@ const SHARED: readonly string[] = SHARED_CLIENT_NAMESPACES;
 const SIGNED_IN: readonly string[] = [...SHARED, ...SIGNED_IN_CLIENT_NAMESPACES];
 /** Route folders and what their client components receive. null means everything. */
 const AREAS: { name: string; dirs: string[]; allowed: readonly string[] | null }[] = [
-  { name: "public", dirs: ["app/(marketing)", "app/g", "app/auth"], allowed: SHARED },
-  { name: "signed in", dirs: ["app/dashboard", "app/create", "app/try"], allowed: SIGNED_IN },
-  { name: "admin", dirs: ["app/admin"], allowed: null },
+  {
+    name: "public",
+    dirs: ["app/[locale]/(marketing)", "app/[locale]/g", "app/[locale]/auth"],
+    allowed: SHARED,
+  },
+  {
+    name: "signed in",
+    dirs: ["app/[locale]/dashboard", "app/[locale]/create", "app/[locale]/try"],
+    allowed: SIGNED_IN,
+  },
+  { name: "admin", dirs: ["app/[locale]/admin"], allowed: null },
 ];
 
 const source = new Map<string, string>();
@@ -107,9 +115,12 @@ function clientNamespaces(entries: string[]) {
   return { used, bare, zod };
 }
 
-const rootEntries = readdirSync(join(ROOT, "app"))
-  .filter((f) => ROUTE_FILE.test(f))
-  .map((f) => join(ROOT, "app", f));
+/** The root layout and the error pages around every route. */
+const rootEntries = ["app", "app/[locale]"].flatMap((dir) =>
+  readdirSync(join(ROOT, dir))
+    .filter((f) => ROUTE_FILE.test(f))
+    .map((f) => join(ROOT, dir, f)),
+);
 
 test("the root layout and error pages read only the shared texts", () => {
   const { used, bare } = clientNamespaces(rootEntries);

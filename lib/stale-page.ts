@@ -6,7 +6,7 @@
  * own answer to this, Skew Protection, is not on the Hobby plan.
  *
  * Pure helpers here; the browser wiring is in components/layout/stale-page-recovery.tsx
- * and app/error.tsx.
+ * and app/[locale]/error.tsx.
  */
 
 /** Session storage key holding the time of the last such reload. */

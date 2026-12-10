@@ -218,7 +218,7 @@ async function measure(b, slug, motion) {
   // Only the card: the page's header, footer, the column beside the card and
   // the "more templates" strip would count too. The strip's thumbnails carry
   // their own animations (floating balloons, foil), which once hid the card's
-  // own cost in this tool. The selectors follow app/(marketing)/templates/[slug]/page.tsx.
+  // own cost in this tool. The selectors follow app/[locale]/(marketing)/templates/[slug]/page.tsx.
   await b.evaluate(
     "(() => { const s = document.createElement('style'); s.textContent = 'header, footer, main > div > section:not([aria-labelledby=\"template-demo\"]), main > div > div > *:not([aria-labelledby=\"template-demo\"]) { display: none !important }'; document.head.appendChild(s); })()",
   );

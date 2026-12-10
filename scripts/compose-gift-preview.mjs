@@ -3,7 +3,7 @@
  * gift is shared: a wrapped present and "A gift for you" in English and
  * Burmese. It is the same for every gift on purpose: a preview must never
  * show the message, a name or a photo. Written to public/brand/gift-preview.png
- * and referenced by app/g/[token]/page.tsx.
+ * and referenced by app/[locale]/g/[token]/page.tsx.
  * Usage: node scripts/compose-gift-preview.mjs
  * The Burmese line needs a Myanmar font on the machine that runs this
  * (Windows ships "Myanmar Text"); check the picture after running it.

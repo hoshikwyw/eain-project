@@ -7,7 +7,7 @@ import { reloadIfStale } from "@/lib/stale-page";
  * Mounted once in the root layout. Catches the "Server Action … was not
  * found" error a page from an older deploy throws (as an uncaught error or an
  * unhandled rejection) and reloads the page once. Errors that reach an error
- * boundary instead are handled the same way in app/error.tsx.
+ * boundary instead are handled the same way in app/[locale]/error.tsx.
  */
 export function StalePageRecovery() {
   useEffect(() => {

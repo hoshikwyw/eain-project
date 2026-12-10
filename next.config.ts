@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
     // retry once it is back, instead of failing. components/ui/offline-note.tsx
     // tells the person. Experimental in Next 16: remove this line to turn it off.
     useOffline: true,
+    // Addresses no page answers get app/global-not-found.tsx: the root layout
+    // sits under the language route (app/[locale]), so no layout can hold a 404.
+    globalNotFound: true,
   },
   // Every deploy gets its own id. A tab still showing an older deploy then
   // notices the mismatch on its next navigation and reloads itself, instead

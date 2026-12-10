@@ -4,7 +4,7 @@
  * "You're invited" in English and Burmese. Like the gift preview it is the
  * same for every invitation on purpose: a preview must never show the host,
  * the place or the date. Written to public/brand/invitation-preview.png and
- * referenced by app/g/[token]/page.tsx for gifts with an invitation design.
+ * referenced by app/[locale]/g/[token]/page.tsx for gifts with an invitation design.
  * Usage: node scripts/compose-invitation-preview.mjs
  * The Burmese line needs a Myanmar font on the machine that runs this
  * (Windows ships "Myanmar Text"); check the picture after running it.

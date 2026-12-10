@@ -22,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
   const origin = (publicEnv.NEXT_PUBLIC_SITE_URL ?? "http://localhost:5173").replace(/\/$/, "");
   // No trailing slash, so the bare addresses (/dashboard, /create?template=…)
   // are covered too. Sign-in pages are left crawlable so their noindex is
-  // seen (app/auth/layout.tsx); a page only blocked here can still be listed.
+  // seen (app/[locale]/auth/layout.tsx); a page only blocked here can still be listed.
   const privatePages = ["/dashboard", "/create", "/admin", "/api/"];
   return {
     rules: [
