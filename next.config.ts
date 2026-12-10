@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
       { source: "/scenes/:path*", headers: scenePageHeaders },
       { source: "/media/:path*", headers: mediaHeaders },
       { source: "/avatar/:path*", headers: mediaHeaders },
+      // The service worker (public/sw.js) must always be fetched fresh, or a
+      // phone would keep an old one; it may only run code from this site.
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
     ];
   },
   async rewrites() {

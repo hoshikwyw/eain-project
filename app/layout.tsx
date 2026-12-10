@@ -6,6 +6,7 @@ import { StalePageRecovery } from "@/components/layout/stale-page-recovery";
 import { ThemeProvider } from "@/components/settings/theme-provider";
 import { AppToaster } from "@/components/ui/app-toaster";
 import { OfflineNote } from "@/components/ui/offline-note";
+import { ServiceWorker } from "@/components/pwa/service-worker";
 import { appMode } from "@/lib/app-mode";
 import { defaultShareImage } from "@/lib/seo";
 import { fontVariables } from "@/lib/fonts";
@@ -95,6 +96,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <AppToaster />
             <OfflineNote />
+            {/* Keeps opened gifts on the phone; not on the admin console. */}
+            <ServiceWorker enabled={appMode !== "admin"} />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
