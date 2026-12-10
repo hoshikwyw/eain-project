@@ -366,3 +366,221 @@ export const OCCASIONS: Record<OccasionSlug, Occasion> = {
     },
   },
 };
+
+/* ---------- Questions and answers on each occasion page ---------- */
+
+export type QA = { q: string; a: string };
+
+/** Answers that hold for every occasion, in both languages. */
+const SHARED = {
+  en: {
+    noAppGuests: {
+      q: "Do guests need an app or an account?",
+      a: "No. They open the link in their phone's browser, with no app, no account and no VPN.",
+    },
+    noAppPerson: {
+      q: "Does the person I send it to need an app?",
+      a: "No. They open the link in their phone's browser, with no app, no account and no VPN.",
+    },
+    send: {
+      q: "How do I send it?",
+      a: "Copy the link, or share it straight to Viber, Telegram or Messenger from Eain. Every link has a QR code too.",
+    },
+    private: {
+      q: "Who can see it?",
+      a: "Only people who have the link. Search engines never list it, and you can turn the link off or make a new one at any time.",
+    },
+    pay: {
+      q: "How do I pay for a paid design?",
+      a: "Prices are in kyat. Pay by KBZPay or WavePay, tell us on the buy page, and we unlock it for your account, usually within a few hours. If it is not unlocked within 24 hours, you get your money back.",
+    },
+  },
+  my: {
+    noAppGuests: {
+      q: "ဧည့်သည်တွေ app ဒါမှမဟုတ် အကောင့် လိုသလား။",
+      a: "မလိုပါဘူး။ ဖုန်းရဲ့ browser ထဲမှာ လင့်ခ်ကို ဖွင့်ရုံပါပဲ။ app၊ အကောင့်၊ VPN တစ်ခုမှ မလိုပါဘူး။",
+    },
+    noAppPerson: {
+      q: "လက်ခံရမယ့်သူက app လိုသလား။",
+      a: "မလိုပါဘူး။ ဖုန်းရဲ့ browser ထဲမှာ လင့်ခ်ကို ဖွင့်ရုံပါပဲ။ app၊ အကောင့်၊ VPN တစ်ခုမှ မလိုပါဘူး။",
+    },
+    send: {
+      q: "ဘယ်လို ပို့ရမလဲ။",
+      a: "လင့်ခ်ကို ကူးယူပြီး ပို့လို့ရသလို Eain ကနေ Viber၊ Telegram ဒါမှမဟုတ် Messenger ကို တိုက်ရိုက် မျှဝေလို့လည်း ရပါတယ်။ လင့်ခ်တိုင်းမှာ QR ကုဒ်လည်း ပါပါတယ်။",
+    },
+    private: {
+      q: "ဘယ်သူတွေ မြင်နိုင်လဲ။",
+      a: "လင့်ခ်ရှိတဲ့သူတွေပဲ မြင်နိုင်ပါတယ်။ Google လို ရှာဖွေရေးစနစ်တွေမှာ ဘယ်တော့မှ မပေါ်ဘဲ လင့်ခ်ကို အချိန်မရွေး ပိတ်လို့၊ အသစ်ပြောင်းလို့ ရပါတယ်။",
+    },
+    pay: {
+      q: "ပိုက်ဆံပေးရတဲ့ ဒီဇိုင်းကို ဘယ်လို ဝယ်ရမလဲ။",
+      a: "ဈေးနှုန်းတွေက ကျပ်ငွေနဲ့ပါ။ KBZPay ဒါမှမဟုတ် WavePay နဲ့ ပေးချေပြီး ဝယ်ယူရန် စာမျက်နှာမှာ ပြောပြလိုက်ရင် များသောအားဖြင့် နာရီပိုင်းအတွင်း သင့်အကောင့်အတွက် ဖွင့်ပေးပါတယ်။ ၂၄ နာရီအတွင်း မဖွင့်ပေးနိုင်ရင် ငွေပြန်အမ်းပါတယ်။",
+    },
+  },
+} satisfies Record<"en" | "my", Record<string, QA>>;
+
+/** The questions for each occasion: its own first, then the shared ones that apply. */
+export const OCCASION_FAQ: Record<OccasionSlug, Record<"en" | "my", QA[]>> = {
+  wedding: {
+    en: [
+      {
+        q: "Can guests say how many people are coming?",
+        a: "Yes. Each guest answers coming or not and how many, right inside the invitation. You see the total as the replies arrive.",
+      },
+      {
+        q: "Can I get the guest list as a file?",
+        a: "Yes. Download the replies as a file and hand it to the caterer or the hall.",
+      },
+      {
+        q: "What about relatives who prefer paper?",
+        a: "Print the invitation's QR code on your paper cards. Scanning it opens the same invitation.",
+      },
+      SHARED.en.noAppGuests,
+      SHARED.en.pay,
+    ],
+    my: [
+      {
+        q: "ဧည့်သည်တွေ ဘယ်နှယောက်လာမလဲ ပြောလို့ရလား။",
+        a: "ရပါတယ်။ ဧည့်သည်တိုင်း လာမလား မလာဘူးလား၊ ဘယ်နှယောက်လဲ ဆိုတာ ဖိတ်စာထဲမှာတင် ဖြေပေးကြပါတယ်။ အကြောင်းပြန်လာတာနဲ့ စုစုပေါင်းကို ချက်ချင်းမြင်ရပါတယ်။",
+      },
+      {
+        q: "ဧည့်သည်စာရင်းကို ဖိုင်နဲ့ ရနိုင်လား။",
+        a: "ရပါတယ်။ အကြောင်းပြန်ချက်တွေကို ဖိုင်နဲ့ ဒေါင်းလုဒ်ဆွဲပြီး စားသောက်ဆိုင် ဒါမှမဟုတ် ခန်းမကို ပေးလို့ရပါတယ်။",
+      },
+      {
+        q: "စာရွက်ဖိတ်စာ ကြိုက်တဲ့ ဆွေမျိုးတွေအတွက်ကော။",
+        a: "ဖိတ်စာရဲ့ QR ကုဒ်ကို စာရွက်ဖိတ်စာပေါ်မှာ ရိုက်ထည့်ပါ။ အဲဒါကို scan ဖတ်လိုက်ရင် ဖိတ်စာတစ်ခုတည်းကို ရောက်လာပါတယ်။",
+      },
+      SHARED.my.noAppGuests,
+      SHARED.my.pay,
+    ],
+  },
+  ahlu: {
+    en: [
+      {
+        q: "Can I add the programme and the donors' names?",
+        a: "Yes. List each part of the day with its time, and the names of the donors, in the order you want.",
+      },
+      {
+        q: "Will I know how many guests are coming to eat?",
+        a: "Yes. Guests reply inside the invitation, so you see the count ahead of the day.",
+      },
+      SHARED.en.noAppGuests,
+      SHARED.en.send,
+      SHARED.en.pay,
+    ],
+    my: [
+      {
+        q: "အစီအစဉ်နဲ့ အလှူရှင်တွေရဲ့ အမည်ကို ထည့်လို့ရလား။",
+        a: "ရပါတယ်။ နေ့တစ်နေ့လုံးရဲ့ အစီအစဉ်ကို အချိန်နဲ့တကွ၊ အလှူရှင်တွေရဲ့ အမည်ကို ကိုယ်လိုချင်တဲ့ အစဉ်အတိုင်း ထည့်လို့ရပါတယ်။",
+      },
+      {
+        q: "စားသောက်ဖို့ ဘယ်နှယောက်လာမလဲ သိနိုင်မလား။",
+        a: "သိနိုင်ပါတယ်။ ဧည့်သည်တွေ ဖိတ်စာထဲမှာတင် အကြောင်းပြန်ကြလို့ ပွဲမတိုင်ခင် လူဦးရေကို မြင်ရပါတယ်။",
+      },
+      SHARED.my.noAppGuests,
+      SHARED.my.send,
+      SHARED.my.pay,
+    ],
+  },
+  birthday: {
+    en: [
+      {
+        q: "Is the birthday card free?",
+        a: "The birthday postcard is free, and you can try it before you make an account. The animated surprises are paid designs, priced in kyat.",
+      },
+      {
+        q: "Can I add our photos?",
+        a: "Yes. Add your own photos and write your own message on any birthday card.",
+      },
+      SHARED.en.noAppPerson,
+      SHARED.en.send,
+      SHARED.en.private,
+    ],
+    my: [
+      {
+        q: "မွေးနေ့ကတ်က အခမဲ့လား။",
+        a: "မွေးနေ့ ပို့စကတ်က အခမဲ့ဖြစ်ပြီး အကောင့်မဖွင့်ခင် စမ်းလုပ်ကြည့်လို့ရပါတယ်။ လှုပ်ရှားသက်ဝင်တဲ့ အံ့အားသင့်စရာတွေကတော့ ကျပ်ငွေနဲ့ ဝယ်ရတဲ့ ဒီဇိုင်းတွေပါ။",
+      },
+      {
+        q: "ကျွန်တော်တို့ ဓာတ်ပုံတွေ ထည့်လို့ရလား။",
+        a: "ရပါတယ်။ ဘယ်မွေးနေ့ကတ်မှာမဆို ကိုယ့်ဓာတ်ပုံတွေ ထည့်ပြီး ကိုယ့်ဆုတောင်းစကားကို ရေးလို့ရပါတယ်။",
+      },
+      SHARED.my.noAppPerson,
+      SHARED.my.send,
+      SHARED.my.private,
+    ],
+  },
+  party: {
+    en: [
+      {
+        q: "Are party invitations free?",
+        a: "Yes. Every invitation on this page is free, and you can try one before you make an account.",
+      },
+      {
+        q: "Can I ask guests my own question?",
+        a: "Yes. Add a question to the invitation, like what they would like to eat, and their answers come back with their reply.",
+      },
+      SHARED.en.noAppGuests,
+      SHARED.en.send,
+    ],
+    my: [
+      {
+        q: "ပွဲဖိတ်စာတွေ အခမဲ့လား။",
+        a: "ဟုတ်ပါတယ်။ ဒီစာမျက်နှာက ဖိတ်စာတွေ အားလုံး အခမဲ့ဖြစ်ပြီး အကောင့်မဖွင့်ခင် စမ်းကြည့်လို့ရပါတယ်။",
+      },
+      {
+        q: "ဧည့်သည်တွေကို ကိုယ့်မေးခွန်းကိုယ် မေးလို့ရလား။",
+        a: "ရပါတယ်။ ဘာစားချင်လဲ ဆိုတာမျိုး မေးခွန်းတစ်ခု ဖိတ်စာထဲ ထည့်ထားရင် သူတို့ရဲ့ အဖြေတွေက အကြောင်းပြန်ချက်နဲ့အတူ ကိုယ့်ဆီ ရောက်လာပါတယ်။",
+      },
+      SHARED.my.noAppGuests,
+      SHARED.my.send,
+    ],
+  },
+  love: {
+    en: [
+      {
+        q: "Can I tell our story with a photo for each moment?",
+        a: "Yes. The memory timeline gives every moment its own photo and words, and the journey card does the same for each place you went together.",
+      },
+      SHARED.en.private,
+      SHARED.en.pay,
+      SHARED.en.noAppPerson,
+    ],
+    my: [
+      {
+        q: "အခိုက်အတန့်တိုင်းကို ဓာတ်ပုံတစ်ပုံစီနဲ့ ဇာတ်လမ်းပြောလို့ရလား။",
+        a: "ရပါတယ်။ အမှတ်တရ အချိန်ဇယားက အခိုက်အတန့်တိုင်းကို ကိုယ်ပိုင်ဓာတ်ပုံနဲ့ စကားလုံး ပေးထားပြီး ခရီးကတ်ကလည်း အတူသွားခဲ့တဲ့ နေရာတိုင်းအတွက် အဲဒီလိုပါပဲ။",
+      },
+      SHARED.my.private,
+      SHARED.my.pay,
+      SHARED.my.noAppPerson,
+    ],
+  },
+  "thank-you": {
+    en: [
+      {
+        q: "Are thank-you cards free?",
+        a: "Yes. Every card on this page is free, and you can try one before you make an account.",
+      },
+      {
+        q: "Can they write back?",
+        a: "Yes. Ask them a question in the card and their answer comes back to you.",
+      },
+      SHARED.en.noAppPerson,
+      SHARED.en.send,
+    ],
+    my: [
+      {
+        q: "ကျေးဇူးတင်ကတ်တွေ အခမဲ့လား။",
+        a: "ဟုတ်ပါတယ်။ ဒီစာမျက်နှာက ကတ်တွေ အားလုံး အခမဲ့ဖြစ်ပြီး အကောင့်မဖွင့်ခင် စမ်းကြည့်လို့ရပါတယ်။",
+      },
+      {
+        q: "သူတို့ ပြန်စာရေးလို့ရလား။",
+        a: "ရပါတယ်။ ကတ်ထဲမှာ မေးခွန်းတစ်ခု မေးထားရင် သူတို့ရဲ့ အဖြေက ကိုယ့်ဆီ ပြန်ရောက်လာပါတယ်။",
+      },
+      SHARED.my.noAppPerson,
+      SHARED.my.send,
+    ],
+  },
+};
