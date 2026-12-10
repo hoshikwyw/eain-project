@@ -4,6 +4,7 @@ import { Check, Send } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { PublicQuestion } from "@/features/gifts/schemas";
+import { fetchWhenOnline } from "@/lib/fetch-when-online";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 
@@ -170,7 +171,8 @@ export function AnswerProvider(props: ProviderProps) {
     }
     setState("sending");
     try {
-      const res = await fetch(`/api/g/${props.token}/responses`, {
+      // Waits out a dropped connection; a repeat that did arrive is answered 409, handled below.
+      const res = await fetchWhenOnline(`/api/g/${props.token}/responses`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

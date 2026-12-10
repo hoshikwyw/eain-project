@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { MAX_PHOTOS_PER_GIFT, type MediaItem } from "@/features/gifts/schemas";
+import { fetchWhenOnline } from "@/lib/fetch-when-online";
 import { processImage } from "@/lib/image-client";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
@@ -66,7 +67,11 @@ export function PhotoPicker({
       form.set("thumb", processed.thumb, "thumb");
       form.set("width", String(processed.width));
       form.set("height", String(processed.height));
-      const res = await fetch(`/api/gifts/${giftId}/media`, { method: "POST", body: form });
+      // Waits out a dropped connection instead of failing the upload.
+      const res = await fetchWhenOnline(`/api/gifts/${giftId}/media`, {
+        method: "POST",
+        body: form,
+      });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         failed(

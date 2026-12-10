@@ -35,6 +35,13 @@ const mediaHeaders = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // When the connection drops (common on Myanmar mobile data), page changes,
+    // prefetches and Server Actions (saving and publishing a gift) wait and
+    // retry once it is back, instead of failing. components/ui/offline-note.tsx
+    // tells the person. Experimental in Next 16: remove this line to turn it off.
+    useOffline: true,
+  },
   // Every deploy gets its own id. A tab still showing an older deploy then
   // notices the mismatch on its next navigation and reloads itself, instead
   // of calling server actions the new deploy does not know. Vercel sets
@@ -56,9 +63,14 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Google profile photos come through this site too (features/profile/avatar.ts).
-    const avatars = [{ source: "/avatar/g/:path*", destination: "https://lh3.googleusercontent.com/:path*" }];
+    const avatars = [
+      { source: "/avatar/g/:path*", destination: "https://lh3.googleusercontent.com/:path*" },
+    ];
     if (!supabaseUrl) return avatars;
-    return [{ source: "/media/:path*", destination: `${supabaseUrl}/storage/v1/:path*` }, ...avatars];
+    return [
+      { source: "/media/:path*", destination: `${supabaseUrl}/storage/v1/:path*` },
+      ...avatars,
+    ];
   },
 };
 

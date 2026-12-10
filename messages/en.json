@@ -1210,5 +1210,9 @@
     "free": "Free",
     "whyTitle": "Why Eain for this",
     "faqTitle": "Questions people ask"
+  },
+  "offline": {
+    "title": "You're offline.",
+    "text": "Anything you were doing will carry on when the connection is back."
   }
 }
