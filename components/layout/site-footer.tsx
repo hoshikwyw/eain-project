@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import { localizedPath } from "@/i18n/public-urls";
 import { Logo } from "@/components/brand/logo";
+import { OCCASIONS, OCCASION_SLUGS } from "@/content/occasions";
 
 const links = [
   { key: "privacy", href: "/privacy" },
@@ -29,6 +30,22 @@ export function SiteFooter() {
               {t("footer.promise")}
             </p>
           </div>
+          {/* The occasion pages, linked from every public page so visitors and search engines find them. */}
+          <nav aria-label={t("occasionPage.label")} className="text-sm">
+            <p className="mb-1 font-semibold">{t("occasionPage.label")}</p>
+            <ul className="grid grid-cols-2 gap-x-10">
+              {OCCASION_SLUGS.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={localizedPath(`/occasions/${slug}`, locale)}
+                    className="inline-flex min-h-11 items-center rounded text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {OCCASIONS[slug][locale].name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 text-sm sm:grid-cols-3">
             {links.map((link) => (
               <Link

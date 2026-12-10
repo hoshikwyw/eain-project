@@ -18,6 +18,11 @@ export function isOccasion(value: string): value is OccasionSlug {
   return (OCCASION_SLUGS as readonly string[]).includes(value);
 }
 
+/** The occasions whose page lists a template, in page order (a template can be on two). */
+export function occasionsForTemplate(slug: string): OccasionSlug[] {
+  return OCCASION_SLUGS.filter((o) => OCCASIONS[o].templates.includes(slug));
+}
+
 type Point = { title: string; text: string };
 
 export type OccasionCopy = {

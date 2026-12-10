@@ -10,6 +10,7 @@ import { TemplatePreview } from "@/components/templates/template-preview";
 import { Button } from "@/components/ui/button";
 import { CapsLabel } from "@/components/ui/caps-label";
 import { Chip } from "@/components/ui/chip";
+import { OCCASIONS, occasionsForTemplate } from "@/content/occasions";
 import { loadTemplateCards } from "@/features/gifts/template-cards";
 import {
   getTemplateStyle,
@@ -131,13 +132,15 @@ export default async function TemplatePage({ params }: Props) {
   const local = await getLocalizedPath();
   await track("template_previewed", null, { template: slug, locale, from: "page" });
 
-  const [t, tCreate, tDemo, tOpenings] = await Promise.all([
+  const [t, tCreate, tDemo, tOpenings, tOccasion] = await Promise.all([
     getTranslations("templatePage"),
     getTranslations("create"),
     getTranslations("create.demo"),
     getTranslations("editor.openings"),
+    getTranslations("occasionPage"),
   ]);
   const style = getTemplateStyle(slug);
+  const occasions = occasionsForTemplate(slug);
   const sectionCount = templates[slug]!.defaultSections(locale).length;
   const structured = structuredData({
     slug,
@@ -170,6 +173,20 @@ export default async function TemplatePage({ params }: Props) {
               {card.name}
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">{card.description}</p>
+            {/* The occasion pages this template is made for. */}
+            {occasions.length > 0 && (
+              <nav aria-label={tOccasion("label")} className="mt-3 flex flex-wrap gap-2">
+                {occasions.map((o) => (
+                  <Link
+                    key={o}
+                    href={local(`/occasions/${o}`)}
+                    className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground sm:min-h-9"
+                  >
+                    {OCCASIONS[o][locale].name}
+                  </Link>
+                ))}
+              </nav>
+            )}
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
             <div>

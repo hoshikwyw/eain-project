@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
+import { OCCASIONS, OCCASION_SLUGS } from "@/content/occasions";
 import { getLocalizedPath } from "@/i18n/localized";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Fragment } from "react";
@@ -20,14 +21,6 @@ import { isAvailableTemplate } from "@/features/gifts/templates";
 import { isSupabaseConfigured, publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 
-const occasions = [
-  "birthday",
-  "love",
-  "friendship",
-  "memories",
-  "thankYou",
-  "celebration",
-] as const;
 const steps = ["choose", "create", "share", "open", "reply"] as const;
 const connections = [
   "friends",
@@ -186,14 +179,15 @@ export default async function HomePage() {
       {/* Occasions */}
       <section aria-label={t("home.occasionsLabel")} className="border-y border-border/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 py-9 md:gap-x-9">
-          {occasions.map((key, i) => (
+          {/* Each occasion has its own page (content/occasions.ts), in the words people search for. */}
+          {OCCASION_SLUGS.map((key, i) => (
             <Fragment key={key}>
               {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-border" />}
               <Link
-                href={local("/templates")}
+                href={local(`/occasions/${key}`)}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center font-display text-xl font-light text-foreground/75 italic transition-colors hover:text-primary-ink md:text-2xl my:not-italic"
               >
-                {t(`categories.${key}`)}
+                {OCCASIONS[key][locale].name}
               </Link>
             </Fragment>
           ))}
