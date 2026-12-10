@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { getLegalDoc, type LegalKey } from "@/content/legal";
+import { OCCASION_SLUGS } from "@/content/occasions";
 import { isAvailableTemplate } from "@/features/gifts/templates";
 import { localizedPath } from "@/i18n/public-urls";
 import { isSupabaseConfigured, publicEnv, requireSupabasePublicEnv } from "@/lib/env";
@@ -56,6 +57,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(r.updated_at),
       changeFrequency: "monthly",
       priority: 0.7,
+    })),
+    // Occasion pages: what people search for ("မင်္ဂလာဖိတ်စာ"), changing when a template does.
+    ...OCCASION_SLUGS.map((o): Page => ({
+      path: `/occasions/${o}`,
+      lastModified: latest,
+      changeFrequency: "monthly",
+      priority: 0.8,
     })),
     {
       path: "/privacy",

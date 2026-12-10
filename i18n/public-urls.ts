@@ -20,7 +20,11 @@ const PUBLIC_EXACT = ["/", "/templates", "/privacy", "/terms", "/security", "/co
 
 /** Pages that exist in both languages under their own address. */
 export function isPublicPath(pathname: string): boolean {
-  return PUBLIC_EXACT.includes(pathname) || /^\/templates\/[a-z0-9-]+$/.test(pathname);
+  return (
+    PUBLIC_EXACT.includes(pathname) ||
+    /^\/templates\/[a-z0-9-]+$/.test(pathname) ||
+    /^\/occasions\/[a-z0-9-]+$/.test(pathname)
+  );
 }
 
 /** "/en/templates" → "/templates", "/en" → "/", anything else → null. */

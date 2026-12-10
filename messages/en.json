@@ -1211,5 +1211,12 @@
       "pending": "You have several payments waiting. We'll check those first.",
       "unknown": "That did not work. Please try again."
     }
+  },
+  "occasionPage": {
+    "label": "Occasions",
+    "seeTemplates": "See the templates",
+    "allTemplates": "All templates",
+    "free": "Free",
+    "whyTitle": "Why Eain for this"
   }
 }
