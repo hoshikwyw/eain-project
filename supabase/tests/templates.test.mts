@@ -36,7 +36,7 @@ describe("template pages", () => {
   });
 
   it("shows a free template with its name and a way to try it", async () => {
-    const res = await fetch(`${site}/templates/${free.slug}`);
+    const res = await fetch(`${site}/en/templates/${free.slug}`);
     assert.equal(res.status, 200);
     const html = await res.text();
     assert.match(html, new RegExp(`<title>[^<]*${free.name_en}`));
@@ -47,7 +47,7 @@ describe("template pages", () => {
   });
 
   it("points a premium template at the buy page, priced in kyat", async () => {
-    const res = await fetch(`${site}/templates/${premium.slug}`);
+    const res = await fetch(`${site}/en/templates/${premium.slug}`);
     assert.equal(res.status, 200);
     const html = await res.text();
     assert.ok(html.includes(`href="/dashboard/buy/${premium.slug}"`), "buy link");
@@ -64,7 +64,7 @@ describe("template pages", () => {
   });
 
   it("offers a preview on every card in the library", async () => {
-    const res = await fetch(`${site}/templates`);
+    const res = await fetch(`${site}/en/templates`);
     assert.equal(res.status, 200);
     const html = await res.text();
     const { data } = await anon.from("templates").select("name_en").eq("is_active", true);
@@ -76,14 +76,13 @@ describe("template pages", () => {
         `preview button for ${t.name_en}`,
       );
     }
-    assert.ok(html.includes("/brand/lovebirds.webp"), "sample photos in the thumbnails");
-    // The label text travels with the renderer's props and some designs draw dashed frames;
-    // the placeholder's own icon is what must be gone.
-    assert.ok(!html.includes("lucide-image-plus"), "no empty photo boxes in the thumbnails");
+    // The miniatures are drawn in the browser once a card is near the screen,
+    // so the page itself stays small on a phone connection.
+    assert.ok(html.length < 400_000, `library page is ${html.length} bytes`);
   });
 
   it("the home page introduces invitations and links to them", async () => {
-    const home = await (await fetch(`${site}/`)).text();
+    const home = await (await fetch(`${site}/en`)).text();
     assert.ok(home.includes("Invite everyone."), "the section is there");
     assert.ok(
       home.includes("/templates?category=invitations"),
@@ -96,11 +95,11 @@ describe("template pages", () => {
   });
 
   it("shows the invitations with their details and RSVP answers", async () => {
-    const library = await (await fetch(`${site}/templates`)).text();
+    const library = await (await fetch(`${site}/en/templates`)).text();
     assert.ok(library.includes("Invitations"), "the category is in the library");
     assert.ok(library.includes("Party Invitation"), "the party invitation is listed");
     // The preview itself is drawn in the browser; the page's facts come from the same registry.
-    const page = await (await fetch(`${site}/templates/party-invitation`)).text();
+    const page = await (await fetch(`${site}/en/templates/party-invitation`)).text();
     assert.ok(page.includes("Party Invitation"), "the template page names it");
     assert.ok(
       page.includes("7 sections"),
@@ -116,5 +115,41 @@ describe("template pages", () => {
     assert.ok(xml.includes(`/templates/${free.slug}</loc>`), "free template page");
     assert.ok(xml.includes(`/templates/${premium.slug}</loc>`), "premium template page");
     assert.ok(!xml.includes("/g/"), "no gift pages");
+    // Both languages, each pointing at the other (hreflang).
+    assert.ok(xml.includes(`/en/templates/${free.slug}</loc>`), "the English address too");
+    assert.ok(xml.includes('hreflang="my"') && xml.includes('hreflang="en"'), "language versions");
+  });
+});
+
+describe("an address per language", () => {
+  const lang = (html: string) => /<html[^>]*\slang="([a-z]+)"/.exec(html)?.[1];
+
+  it("serves Burmese at the plain address and English under /en", async () => {
+    const my = await (await fetch(`${site}/templates`)).text();
+    assert.equal(lang(my), "my");
+    assert.match(my, /<link rel="canonical" href="[^"]*\/templates"/);
+    assert.match(my, /hrefLang="en" href="[^"]*\/en\/templates"/);
+    const en = await (await fetch(`${site}/en/templates`)).text();
+    assert.equal(lang(en), "en");
+    assert.match(en, /<link rel="canonical" href="[^"]*\/en\/templates"/);
+    assert.match(en, /hrefLang="my" href="[^"]*\/templates"/);
+    assert.ok(en.includes('href="/en/templates/'), "English pages link to English pages");
+  });
+
+  it("sends someone who chose English to the English address, and remembers it", async () => {
+    const res = await fetch(`${site}/privacy?x=1`, {
+      headers: { Cookie: "EAIN_LOCALE=en" },
+      redirect: "manual",
+    });
+    assert.equal(res.status, 307);
+    assert.match(res.headers.get("location") ?? "", /\/en\/privacy\?x=1$/);
+    const en = await fetch(`${site}/en/contact`, { redirect: "manual" });
+    assert.match(en.headers.get("set-cookie") ?? "", /EAIN_LOCALE=en/);
+  });
+
+  it("has no English address for private pages", async () => {
+    const res = await fetch(`${site}/en/dashboard`, { redirect: "manual" });
+    assert.equal(res.status, 307);
+    assert.match(res.headers.get("location") ?? "", /\/dashboard$/);
   });
 });

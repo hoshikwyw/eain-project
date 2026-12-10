@@ -8,8 +8,8 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocalizedPath } from "@/i18n/localized";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Fragment } from "react";
 import { Bird, Lovebirds } from "@/components/brand/lovebirds";
@@ -68,8 +68,6 @@ function Label({ children, center }: { children: React.ReactNode; center?: boole
 const sectionTitle =
   "mt-5 font-display text-3xl font-light leading-tight tracking-[-0.01em] text-balance md:text-[2.6rem] my:leading-[1.55]";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
-
 /**
  * What the site is, in the form search engines read (schema.org): the
  * organisation, the website and the app. Left out when the site's own
@@ -115,6 +113,7 @@ function structuredData(description: string): string | null {
 
 export default async function HomePage() {
   const t = await getTranslations();
+  const local = await getLocalizedPath();
   const jsonLd = structuredData(t("brand.seoDescription"));
   const locale = (await getLocale()) === "my" ? "my" : "en";
   // The admin's featured picks, premium ones included; the first eight with a layout in code.
@@ -148,7 +147,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Button asChild variant="ink" size="lg" className="px-8">
-              <Link href="/templates">
+              <Link href={local("/templates")}>
                 {t("home.primaryCta")}
                 <ArrowRight />
               </Link>
@@ -160,7 +159,7 @@ export default async function HomePage() {
               className="px-6 text-muted-foreground hover:bg-transparent hover:text-foreground"
             >
               {/* The second button goes somewhere the first does not: down to how it works. */}
-              <Link href="/#how">{t("home.secondaryCta")}</Link>
+              <Link href={local("/#how")}>{t("home.secondaryCta")}</Link>
             </Button>
           </div>
           <p className="mt-6 text-xs tracking-wide text-muted-foreground">{t("home.meta")}</p>
@@ -190,7 +189,7 @@ export default async function HomePage() {
             <Fragment key={key}>
               {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-border" />}
               <Link
-                href="/templates"
+                href={local("/templates")}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center font-display text-xl font-light text-foreground/75 italic transition-colors hover:text-primary-ink md:text-2xl my:not-italic"
               >
                 {t(`categories.${key}`)}
@@ -250,7 +249,7 @@ export default async function HomePage() {
               <p className="mt-4 text-muted-foreground">{t("showcase.subtitle")}</p>
             </div>
             <Link
-              href="/templates"
+              href={local("/templates")}
               className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
             >
               {t("showcase.cta")}
@@ -259,7 +258,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {showcase.map((tp) => (
-              <Link key={tp.id} href={`/templates/${tp.slug}`} className="group block rounded-xl">
+              <Link key={tp.id} href={local(`/templates/${tp.slug}`)} className="group block rounded-xl">
                 <div className="transition-transform duration-500 group-hover:-translate-y-1">
                   <TemplatePreview
                     slug={tp.slug}
@@ -317,7 +316,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <Link
-              href="/templates?category=invitations"
+              href={local("/templates?category=invitations")}
               className="group mt-10 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
             >
               {t("home.invitationsCta")}
@@ -370,7 +369,7 @@ export default async function HomePage() {
             ))}
           </div>
           <Link
-            href="/security"
+            href={local("/security")}
             className="group mt-12 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
           >
             {t("trust.learnMore")}
@@ -388,7 +387,7 @@ export default async function HomePage() {
           {t("finalCta.title")}
         </h2>
         <Button asChild variant="ink" size="lg" className="mt-10 px-8">
-          <Link href="/templates">
+          <Link href={local("/templates")}>
             {t("finalCta.button")}
             <ArrowRight />
           </Link>

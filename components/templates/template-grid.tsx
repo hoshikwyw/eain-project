@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { createGift } from "@/features/gifts/actions";
 import type { ThemeVariant } from "@/features/gifts/schemas";
+import { useLocalizedPath } from "@/i18n/use-localized-path";
 import { cn } from "@/lib/utils";
 import { TemplatePreview } from "./template-preview";
 import { TemplatePreviewDialog } from "./template-preview-dialog";
@@ -61,6 +62,7 @@ export function TemplateGrid({
 }: Props) {
   const t = useTranslations("create");
   const format = useFormatter();
+  const local = useLocalizedPath();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string | null>(initialCategory);
 
@@ -133,7 +135,7 @@ export function TemplateGrid({
                   <h2 className="truncate font-semibold">
                     {mode === "browse" ? (
                       <Link
-                        href={`/templates/${template.slug}`}
+                        href={local(`/templates/${template.slug}`)}
                         className="inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {template.name}

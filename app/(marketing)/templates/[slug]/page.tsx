@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocalizedPath } from "@/i18n/localized";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { cache } from "react";
@@ -41,7 +42,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("pageTitle", { name: data.card.name }),
     description: data.card.description,
-    alternates: { canonical: `/templates/${slug}` },
   };
 }
 
@@ -58,6 +58,7 @@ export default async function TemplatePage({ params }: Props) {
   const data = await loadPage(slug, locale);
   if (!data) notFound();
   const { card, others } = data;
+  const local = await getLocalizedPath();
   await track("template_previewed", null, { template: slug, locale, from: "page" });
 
   const [t, tCreate, tDemo, tOpenings] = await Promise.all([
@@ -75,7 +76,7 @@ export default async function TemplatePage({ params }: Props) {
         {/* What it is, and how to start */}
         <div className="flex flex-col gap-7 lg:sticky lg:top-24">
           <Link
-            href="/templates"
+            href={local("/templates")}
             className="-my-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" />
@@ -157,7 +158,7 @@ export default async function TemplatePage({ params }: Props) {
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-display text-2xl font-semibold">{t("more")}</h2>
             <Link
-              href="/templates"
+              href={local("/templates")}
               className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
             >
               {t("back")}
@@ -167,7 +168,7 @@ export default async function TemplatePage({ params }: Props) {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
               <li key={o.id}>
-                <Link href={`/templates/${o.slug}`} className="group block rounded-2xl">
+                <Link href={local(`/templates/${o.slug}`)} className="group block rounded-2xl">
                   <div className="transition-transform duration-300 group-hover:-translate-y-1">
                     <TemplatePreview
                       slug={o.slug}

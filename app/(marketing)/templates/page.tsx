@@ -9,7 +9,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("title"),
     description: t("seoDescription"),
-    alternates: { canonical: "/templates" },
   };
 }
 

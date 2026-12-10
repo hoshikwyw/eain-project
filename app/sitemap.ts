@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { isAvailableTemplate } from "@/features/gifts/templates";
+import { localizedPath } from "@/i18n/public-urls";
 import { isSupabaseConfigured, publicEnv, requireSupabasePublicEnv } from "@/lib/env";
 
 /** The public template pages: active templates that have a layout in code. */
@@ -16,24 +17,37 @@ async function templateSlugs(): Promise<string[]> {
   }
 }
 
-/** Public marketing pages only. Gift, dashboard and admin routes are never listed. */
+type Page = { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number };
+
+/**
+ * Public marketing pages only, each in both languages: the plain address is
+ * Burmese, /en/... is English (i18n/public-urls.ts). Every entry lists its
+ * language versions (hreflang). Gift, dashboard and admin routes are never listed.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = (publicEnv.NEXT_PUBLIC_SITE_URL ?? "http://localhost:5173").replace(/\/$/, "");
   const now = new Date();
-  const templatePages: MetadataRoute.Sitemap = (await templateSlugs()).map((slug) => ({
-    url: `${origin}/templates/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-  return [
-    { url: `${origin}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${origin}/templates`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    ...templatePages,
-    { url: `${origin}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${origin}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${origin}/security`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${origin}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${origin}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  const pages: Page[] = [
+    { path: "/", changeFrequency: "weekly", priority: 1 },
+    { path: "/templates", changeFrequency: "weekly", priority: 0.9 },
+    ...(await templateSlugs()).map(
+      (slug): Page => ({ path: `/templates/${slug}`, changeFrequency: "monthly", priority: 0.7 }),
+    ),
+    { path: "/privacy", changeFrequency: "monthly", priority: 0.4 },
+    { path: "/terms", changeFrequency: "monthly", priority: 0.4 },
+    { path: "/security", changeFrequency: "monthly", priority: 0.4 },
+    { path: "/cookies", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/contact", changeFrequency: "yearly", priority: 0.3 },
   ];
+  const at = (path: string) => `${origin}${path === "/" ? "/" : path}`;
+  return pages.flatMap(({ path, changeFrequency, priority }) => {
+    const languages = { my: at(path), en: at(localizedPath(path, "en")), "x-default": at(path) };
+    return (["my", "en"] as const).map((locale) => ({
+      url: languages[locale],
+      lastModified: now,
+      changeFrequency,
+      priority,
+      alternates: { languages },
+    }));
+  });
 }

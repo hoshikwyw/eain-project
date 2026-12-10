@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Bird } from "@/components/brand/lovebirds";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getLocalizedPath } from "@/i18n/localized";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("contact");
@@ -12,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
+  const local = await getLocalizedPath();
   const t = await getTranslations("contact");
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
@@ -65,7 +67,7 @@ export default async function ContactPage() {
               <h2 className="font-semibold">{t("securityTitle")}</h2>
               <p className="text-sm text-muted-foreground">{t("securityText")}</p>
               <Button asChild variant="secondary" size="sm" className="self-start">
-                <Link href="/security">{t("securityLink")}</Link>
+                <Link href={local("/security")}>{t("securityLink")}</Link>
               </Button>
             </div>
           </CardContent>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { StatusPage } from "@/components/ui/status-page";
+import { getLocalizedPath } from "@/i18n/localized";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("accountDeleted");
@@ -14,7 +15,7 @@ export default async function AccountDeletedPage() {
   return (
     <StatusPage bird="blue" title={t("title")} text={t("text")} className="py-20">
       <Button asChild variant="secondary">
-        <Link href="/">{t("home")}</Link>
+        <Link href={(await getLocalizedPath())("/")}>{t("home")}</Link>
       </Button>
     </StatusPage>
   );

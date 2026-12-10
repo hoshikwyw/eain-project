@@ -44,7 +44,7 @@ Each item has a default. Work proceeds on the default unless changed.
 
 **Points.** A ledger table is the source of truth. The cached balance on the profile changes only inside the ledger function. Users have no update right on the balance. A separate unlocks table records which premium templates a user owns.
 
-**Languages.** English and Burmese from the first commit through next-intl. No hard-coded strings in components.
+**Languages.** English and Burmese from the first commit through next-intl. No hard-coded strings in components. Public pages (home, templates, each template, legal pages, contact) have one address per language so search engines index both: the plain address is Burmese and English lives under `/en/...`, with canonical and hreflang links and both versions in the sitemap (`i18n/public-urls.ts`, `proxy.ts`). Someone whose language cookie says English is sent to the `/en` address. Every other page (dashboard, editor, gifts, sign-in) keeps a single address and follows the language cookie, then the browser language.
 
 **Themes.** Light and "Lovely" dark through CSS variables. The choice follows the system setting and can be overridden.
 

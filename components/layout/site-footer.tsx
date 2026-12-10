@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import type { Locale } from "@/i18n/config";
+import { localizedPath } from "@/i18n/public-urls";
 import { Logo } from "@/components/brand/logo";
 
 const links = [
@@ -14,6 +16,7 @@ const links = [
 
 export function SiteFooter() {
   const t = useTranslations();
+  const locale = useLocale() as Locale;
   const year = new Date().getFullYear();
 
   return (
@@ -30,7 +33,7 @@ export function SiteFooter() {
             {links.map((link) => (
               <Link
                 key={link.key}
-                href={link.href}
+                href={localizedPath(link.href, locale)}
                 className="inline-flex min-h-11 items-center rounded text-muted-foreground transition-colors hover:text-foreground"
               >
                 {t(`footer.${link.key}`)}

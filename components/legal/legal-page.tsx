@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { LegalDoc } from "@/content/legal";
+import { getLocalizedPath } from "@/i18n/localized";
 import { Notice } from "@/components/ui/notice";
 
 const related = [
@@ -20,6 +21,7 @@ export async function LegalPage({
   current: (typeof related)[number]["key"];
 }) {
   const t = await getTranslations("legal");
+  const local = await getLocalizedPath();
   const format = await getFormatter();
 
   return (
@@ -70,14 +72,14 @@ export async function LegalPage({
           .map((r) => (
             <Link
               key={r.key}
-              href={r.href}
+              href={local(r.href)}
               className="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-semibold text-muted-foreground hover:text-foreground sm:min-h-9"
             >
               {t(`links.${r.key}`)}
             </Link>
           ))}
         <Link
-          href="/contact"
+          href={local("/contact")}
           className="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-semibold text-muted-foreground hover:text-foreground sm:min-h-9"
         >
           {t("links.contact")}
