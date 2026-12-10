@@ -28,8 +28,10 @@ function paymentDetails() {
       { value: "kbzpay", label: "KBZPay", number: clean(process.env.EAIN_PAY_KBZPAY) },
       { value: "wavepay", label: "WavePay", number: clean(process.env.EAIN_PAY_WAVEPAY) },
     ].filter((w): w is { value: string; label: string; number: string } => Boolean(w.number)),
-    // Only a web link is used as the contact button: Messenger, Viber or Telegram.
-    contactUrl: contact && /^https:\/\//.test(contact) ? contact : null,
+    // The contact button: a web link (Telegram https://t.me/…) or a Viber chat
+    // (viber://chat?number=%2B959…). Viber and Telegram open in Myanmar without
+    // a VPN; Messenger links (m.me) need one there.
+    contactUrl: contact && /^(https:\/\/|viber:\/\/)/.test(contact) ? contact : null,
     email,
   };
 }
@@ -226,7 +228,12 @@ export default async function BuyTemplatePage({ params }: PageProps<"/dashboard/
             <div className="mt-2 flex flex-wrap gap-2">
               {pay.contactUrl && (
                 <Button asChild variant="secondary" size="sm">
-                  <a href={pay.contactUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={pay.contactUrl}
+                    // An app link (viber://) opens the app; only web links get a new tab.
+                    target={pay.contactUrl.startsWith("https://") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                  >
                     <MessageCircle />
                     {t("message")}
                   </a>

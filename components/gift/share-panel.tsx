@@ -11,7 +11,7 @@ import {
   Send,
   Share2,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { markGiftShared } from "@/features/gifts/actions";
@@ -32,8 +32,12 @@ const neverChanges = () => () => {};
 /**
  * The apps people in Myanmar actually send links with, each opened with the
  * message and link filled in. Plain icons in the apps' colours, with the name
- * under each, rather than the brand marks themselves. Messenger has no web
+ * under each, rather than the brand marks themselves. Ordered by what works
+ * on Myanmar networks without a VPN: Viber and Telegram first; Messenger
+ * (Facebook) needs a VPN there but many still use it. Messenger has no web
  * share without a Facebook app id, so its button is only shown on phones.
+ * WhatsApp is blocked in Myanmar and only offered on the English site, for
+ * people abroad.
  */
 const SHARE_APPS = [
   {
@@ -44,6 +48,13 @@ const SHARE_APPS = [
     app: true,
   },
   {
+    name: "Telegram",
+    color: "#26A5E4",
+    Icon: Send,
+    href: (text: string, url: string) =>
+      `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+  },
+  {
     name: "Messenger",
     color: "#0084FF",
     Icon: MessageCircle,
@@ -52,17 +63,11 @@ const SHARE_APPS = [
     phoneOnly: true,
   },
   {
-    name: "Telegram",
-    color: "#26A5E4",
-    Icon: Send,
-    href: (text: string, url: string) =>
-      `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
-  },
-  {
     name: "WhatsApp",
     color: "#25D366",
     Icon: MessageSquareText,
     href: (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`,
+    abroadOnly: true,
   },
 ] as const;
 
@@ -86,7 +91,12 @@ export function SharePanel({ giftId, url, qrSvg, qrPngDataUrl, title, invitation
     () => /Android|iPhone|iPad/i.test(navigator.userAgent),
     () => false,
   );
-  const apps = SHARE_APPS.filter((a) => !("phoneOnly" in a && a.phoneOnly) || onPhone);
+  const locale = useLocale();
+  const apps = SHARE_APPS.filter(
+    (a) =>
+      (!("phoneOnly" in a && a.phoneOnly) || onPhone) &&
+      (!("abroadOnly" in a && a.abroadOnly) || locale === "en"),
+  );
 
   // "Shared" in the timeline means the creator passed the link on. Recorded once per gift.
   const recordShared = () => void markGiftShared(giftId).catch(() => undefined);

@@ -33,7 +33,7 @@ Use these facts; they are all in the app now.
 
 **Page name:** `Eain - ဒစ်ဂျစ်တယ် ဖိတ်စာနဲ့ လက်ဆောင်`
 **Category:** Website, or Wedding Planning Service (choose one that Facebook offers).
-**Username:** `@eain.mm` or close to it, so the Messenger link is `https://m.me/eain.mm`. This is the link for `EAIN_SALES_CONTACT_URL`.
+**Username:** `@eain.mm` or close to it, so the Messenger link is `https://m.me/eain.mm`. For `EAIN_SALES_CONTACT_URL` prefer the Viber chat (`viber://chat?number=%2B959…`) or Telegram (`https://t.me/…`): Messenger needs a VPN in Myanmar.
 
 **Bio (short, 100 characters):**
 

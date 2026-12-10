@@ -33,7 +33,7 @@ Costs, at about 4,900 MMK to the dollar: about 6,500 MMK a month (the domain) wh
   - `CRON_SECRET` = a long random string (`openssl rand -base64 32`)
   - `NEXT_PUBLIC_CONTACT_EMAIL` (optional)
   - `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` (optional; leave unset to keep analytics off)
-  - `EAIN_PAY_NAME`, `EAIN_PAY_KBZPAY`, `EAIN_PAY_WAVEPAY`, `EAIN_SALES_CONTACT_URL` (server only; where customers pay for paid templates, shown on `/dashboard/buy/<template>`. With no wallet number the page says buying opens soon. The contact link must be https: m.me, Viber or t.me)
+  - `EAIN_PAY_NAME`, `EAIN_PAY_KBZPAY`, `EAIN_PAY_WAVEPAY`, `EAIN_SALES_CONTACT_URL` (server only; where customers pay for paid templates, shown on `/dashboard/buy/<template>`. With no wallet number the page says buying opens soon. The contact link is https or viber://; prefer Viber or t.me, since m.me needs a VPN in Myanmar)
 - [ ] First deploy succeeds. Open the URL on a phone.
 - [ ] After every later deploy, a tab that was already open may show "A newer Eain is live" once and reload itself: that is the stale-page recovery (`lib/stale-page.ts`), not a bug. Vercel's Skew Protection would avoid even that, but it is Pro-only.
 - [ ] Cron: Settings → Cron Jobs shows `/api/cron/keepalive` daily. Trigger it once and confirm `{ "ok": true }` in the logs. This keeps the free Supabase project from pausing.

@@ -301,7 +301,7 @@ When all of this passes, invite the 20 to 30 closed-test people.
    | `EAIN_PAY_NAME`          | The name on the wallet accounts                                                                |
    | `EAIN_PAY_KBZPAY`        | KBZPay number, for example `09 123 456 789`                                                    |
    | `EAIN_PAY_WAVEPAY`       | WavePay number                                                                                 |
-   | `EAIN_SALES_CONTACT_URL` | Your Facebook page's Messenger link, `https://m.me/<page>` (or a Viber or Telegram https link) |
+   | `EAIN_SALES_CONTACT_URL` | A Viber chat `viber://chat?number=%2B959…` or Telegram `https://t.me/<username>`: both open in Myanmar without a VPN. A Messenger link `https://m.me/<page>` also works but needs a VPN there |
 
 3. Open `/dashboard/buy/wedding-invitation` on your phone: the three steps show your numbers and the **Message us** button opens your page.
 4. Send yourself a small test payment and do the whole sale once: pay, press **I've paid** with the real digits, find it in your wallet app, approve it in `/admin/payments`.
