@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
-import { readGuestDraft } from "@/components/editor/use-guest-draft";
+import { hasGuestDraft } from "@/features/gifts/guest-draft";
 import { Notice } from "@/components/ui/notice";
 
 const neverChanges = () => () => {};
@@ -14,11 +14,7 @@ const neverChanges = () => () => {};
  */
 export function GuestDraftNotice() {
   const t = useTranslations("auth");
-  const hasDraft = useSyncExternalStore(
-    neverChanges,
-    () => Boolean(readGuestDraft()),
-    () => false,
-  );
+  const hasDraft = useSyncExternalStore(neverChanges, hasGuestDraft, () => false);
   if (!hasDraft) return null;
   return (
     <Notice tone="success" role="status">

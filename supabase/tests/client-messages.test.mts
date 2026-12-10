@@ -5,6 +5,9 @@
  * imports), and checks that the namespaces they read are in the set their
  * area receives. A missing namespace would show raw keys on the page.
  *
+ * The same walk also keeps zod (about 350 KB of script) out of the browser
+ * code of public pages: they are what a first visit on weak data loads.
+ *
  *   node --import ./supabase/tests/ts-resolve.mjs --test supabase/tests/client-messages.test.mts
  */
 import { test } from "node:test";
@@ -82,6 +85,7 @@ function clientNamespaces(entries: string[]) {
   const seen = new Set<string>();
   const used = new Map<string, Set<string>>();
   const bare = new Set<string>();
+  const zod = new Set<string>();
   const visit = (file: string, client: boolean) => {
     if (directive(file, "server")) return; // server actions run on the server
     const inClient = client || directive(file, "client");
@@ -95,11 +99,12 @@ function clientNamespaces(entries: string[]) {
         used.get(ns)!.add(relative(ROOT, file));
       }
       if (found.bare) bare.add(relative(ROOT, file));
+      if (/from\s+["']zod["']/.test(read(file))) zod.add(relative(ROOT, file));
     }
     for (const dep of imports(file)) visit(dep, inClient);
   };
   for (const f of entries) visit(f, false);
-  return { used, bare };
+  return { used, bare, zod };
 }
 
 const rootEntries = readdirSync(join(ROOT, "app"))
@@ -128,9 +133,21 @@ for (const area of AREAS) {
   });
 }
 
+test("public pages send no zod to the browser", () => {
+  const entries = [...rootEntries, ...AREAS[0].dirs.flatMap((d) => routeFiles(join(ROOT, d)))];
+  const { zod } = clientNamespaces(entries);
+  assert.deepEqual(
+    [...zod],
+    [],
+    "browser code on public pages imports zod; keep constants and types in a zod-free file (see features/gifts/scene.ts)",
+  );
+});
+
 test("the walk finds the browser code it should", () => {
   // Guards the test itself: if import parsing broke, every area would pass.
   const entries = AREAS[1].dirs.flatMap((d) => routeFiles(join(ROOT, d)));
-  const { used } = clientNamespaces(entries);
+  const { used, zod } = clientNamespaces(entries);
   for (const ns of ["editor", "dashboard", "gift"]) assert.ok(used.has(ns), `expected "${ns}"`);
+  // The editor checks drafts in the browser, so the signed-in walk must see zod.
+  assert.ok(zod.size > 0, "expected the editor to import zod");
 });

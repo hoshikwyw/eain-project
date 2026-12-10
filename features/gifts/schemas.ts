@@ -1,6 +1,18 @@
 import { z } from "zod";
-import { giftSceneSchema } from "./scene";
+import { FLOWER_COLORS, type GiftScene } from "./scene";
 import { STICKER_KINDS } from "./stickers";
+
+/** A scene's flower colour (features/gifts/scene.ts). */
+export const flowerColorSchema = z.enum(FLOWER_COLORS);
+
+/** What the creator chose for a scene template, kept in the gift's theme. */
+export const giftSceneSchema = z.object({
+  flower: flowerColorSchema.default("white"),
+});
+// The hand-written type in scene.ts must stay what this schema produces.
+type SameShape<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
+const sceneTypeMatches: SameShape<z.infer<typeof giftSceneSchema>, GiftScene> = true;
+void sceneTypeMatches;
 
 /** Visual variants a template can render. Templates carry their own palette. */
 export const themeVariantSchema = z.enum([

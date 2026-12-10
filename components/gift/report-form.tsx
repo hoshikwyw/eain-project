@@ -6,7 +6,7 @@ import { useActionState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { submitReport } from "@/features/reports/actions";
-import { REPORT_REASONS, type ReportState } from "@/features/reports/schemas";
+import { REPORT_REASONS, type ReportState } from "@/features/reports/reasons";
 import { Notice } from "@/components/ui/notice";
 import { toast } from "@/lib/toast";
 

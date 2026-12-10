@@ -1,11 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GiftView } from "@/components/gift/gift-view";
 import { palettes } from "@/components/gift/palettes";
 import type { ThemeVariant } from "@/features/gifts/schemas";
 import { sampleGift } from "@/features/gifts/sample-gift";
 import { getTemplateStyle } from "@/features/gifts/templates";
+
+/**
+ * The renderer and every card design come in their own script, fetched when
+ * the first miniature comes near the screen: a first visit to the home page
+ * or the template list shows text without waiting for it.
+ */
+const GiftView = dynamic(() => import("@/components/gift/gift-view").then((m) => m.GiftView), {
+  ssr: false,
+});
 
 type Props = { slug: string; variant: ThemeVariant; locale: "en" | "my"; name: string };
 
@@ -57,7 +66,7 @@ export function TemplatePreview({ slug, variant, locale, name }: Props) {
     <div ref={frame} aria-hidden="true" className="rounded-xl ring-1 ring-border/70">
       <div
         style={palettes[variant]}
-        className="relative aspect-[4/3] overflow-hidden rounded-xl [background:var(--t-bg)] [mask-image:linear-gradient(to_bottom,black_calc(100%-3rem),transparent)]"
+        className="relative aspect-[4/3] overflow-hidden rounded-xl [mask-image:linear-gradient(to_bottom,black_calc(100%-3rem),transparent)] [background:var(--t-bg)]"
       >
         {near && (
           <div className="pointer-events-none select-none">

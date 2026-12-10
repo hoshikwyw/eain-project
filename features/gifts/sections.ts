@@ -1,6 +1,7 @@
 import type { GiftSection } from "@/types/database";
 import {
   giftColorsSchema,
+  giftSceneSchema,
   giftThemeSchema,
   hexColorSchema,
   MAX_STICKERS,
@@ -14,7 +15,7 @@ import {
   type Sticker,
   type ThemeVariant,
 } from "./schemas";
-import { giftSceneSchema, type GiftScene } from "./scene";
+import type { GiftScene } from "./scene";
 
 /**
  * Turns stored rows into typed sections. Malformed rows are dropped so one bad

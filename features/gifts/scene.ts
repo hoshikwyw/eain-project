@@ -1,10 +1,13 @@
-import { z } from "zod";
 import type { Section } from "./schemas";
 
 /**
  * Scene templates. Most templates are cards; a scene is an animation that
  * plays in its own frame (public/scenes/<kind>/index.html) and is told what
  * to show: here, a name, the pages of a message and a flower colour.
+ *
+ * No zod here: the card designs import this file, and they run on public
+ * pages, where zod would add about 350 KB of script. The schemas that check
+ * these values live in ./schemas.ts.
  */
 export type SceneKind = "night-garden";
 
@@ -13,9 +16,8 @@ export const SCENE_SRC: Record<SceneKind, string> = {
 };
 
 /** Stored on gifts, so never rename or remove a key. Full palettes: public/scenes/night-garden/js/config.js. */
-export const flowerColorSchema = z.enum(["white", "pink", "yellow", "lavender", "red", "blue"]);
-export type FlowerColor = z.infer<typeof flowerColorSchema>;
-export const FLOWER_COLORS = flowerColorSchema.options;
+export const FLOWER_COLORS = ["white", "pink", "yellow", "lavender", "red", "blue"] as const;
+export type FlowerColor = (typeof FLOWER_COLORS)[number];
 
 /** A petal and its edge, for the editor's colour picker and the summary card. */
 export const flowerSwatch: Record<FlowerColor, { petal: string; edge: string }> = {
@@ -27,11 +29,8 @@ export const flowerSwatch: Record<FlowerColor, { petal: string; edge: string }> 
   blue: { petal: "#c5e0fa", edge: "#86b6ec" },
 };
 
-/** What the creator chooses for a scene, beyond its text. Kept in the gift's theme. */
-export const giftSceneSchema = z.object({
-  flower: flowerColorSchema.default("white"),
-});
-export type GiftScene = z.infer<typeof giftSceneSchema>;
+/** What the creator chooses for a scene, beyond its text. Kept in the gift's theme (giftSceneSchema). */
+export type GiftScene = { flower: FlowerColor };
 
 export const defaultScene: GiftScene = { flower: "white" };
 
