@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { SkipLink } from "@/components/layout/skip-link";
 import { StalePageRecovery } from "@/components/layout/stale-page-recovery";
@@ -7,6 +6,7 @@ import { ThemeProvider } from "@/components/settings/theme-provider";
 import { AppToaster } from "@/components/ui/app-toaster";
 import { OfflineNote } from "@/components/ui/offline-note";
 import { ServiceWorker } from "@/components/pwa/service-worker";
+import { ClientMessages } from "@/i18n/client-messages";
 import { appMode } from "@/lib/app-mode";
 import { defaultShareImage } from "@/lib/seo";
 import { fontVariables } from "@/lib/fonts";
@@ -89,7 +89,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={locale} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       {/* Browser extensions (ColorZilla, Grammarly) add attributes to body before React loads. */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
-        <NextIntlClientProvider>
+        <ClientMessages>
           <ThemeProvider>
             <SkipLink />
             <StalePageRecovery />
@@ -99,7 +99,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {/* Keeps opened gifts on the phone; not on the admin console. */}
             <ServiceWorker enabled={appMode !== "admin"} />
           </ThemeProvider>
-        </NextIntlClientProvider>
+        </ClientMessages>
       </body>
     </html>
   );

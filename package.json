@@ -31,6 +31,7 @@
     "test:invitations": "node --import ./supabase/tests/ts-resolve.mjs --test supabase/tests/invitations.test.mts",
     "test:registry": "node --import ./supabase/tests/ts-resolve.mjs --test supabase/tests/registry.test.mts",
     "test:avatar": "node --import ./supabase/tests/ts-resolve.mjs --test supabase/tests/avatar.test.mts",
+    "test:client-messages": "node --import ./supabase/tests/ts-resolve.mjs --test supabase/tests/client-messages.test.mts",
     "check:admin-pages": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/check-admin-pages.mjs",
     "cleanup:test-users": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/cleanup-test-users.mjs",
     "ux:audit": "node scripts/ux-audit.mjs",

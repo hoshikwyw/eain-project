@@ -13,6 +13,7 @@ import { requireAdmin } from "@/features/admin/queries";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/features/auth/actions";
 import { userHref } from "@/lib/app-mode";
+import { ClientMessages } from "@/i18n/client-messages";
 
 /** Signed-in pages are private: nothing here belongs in a search result. */
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -28,42 +29,44 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     .eq("status", "pending");
 
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
-          <div className="flex items-center gap-3">
-            <Link href="/admin" aria-label="Eain admin" className="flex min-h-11 items-center">
-              <Logo />
-            </Link>
-            <Chip tone="primary">{t("badge")}</Chip>
+    <ClientMessages all>
+      <div className="flex min-h-full flex-1 flex-col">
+        <header className="border-b border-border bg-card">
+          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
+            <div className="flex items-center gap-3">
+              <Link href="/admin" aria-label="Eain admin" className="flex min-h-11 items-center">
+                <Logo />
+              </Link>
+              <Chip tone="primary">{t("badge")}</Chip>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="hidden text-sm text-muted-foreground md:inline">
+                {me.display_name}
+              </span>
+              <Button asChild variant="ghost" size="sm">
+                {/* Plain anchor: the user site may be a different origin. */}
+                <a href={userHref("/dashboard")}>
+                  <ExternalLink />
+                  <span className="hidden sm:inline">{t("userSite")}</span>
+                </a>
+              </Button>
+              <LocaleToggle />
+              <ThemeToggle />
+              <form action={signOut}>
+                <SubmitButton variant="ghost" size="icon" aria-label={t("signOut")}>
+                  <LogOut />
+                </SubmitButton>
+              </form>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="hidden text-sm text-muted-foreground md:inline">
-              {me.display_name}
-            </span>
-            <Button asChild variant="ghost" size="sm">
-              {/* Plain anchor: the user site may be a different origin. */}
-              <a href={userHref("/dashboard")}>
-                <ExternalLink />
-                <span className="hidden sm:inline">{t("userSite")}</span>
-              </a>
-            </Button>
-            <LocaleToggle />
-            <ThemeToggle />
-            <form action={signOut}>
-              <SubmitButton variant="ghost" size="icon" aria-label={t("signOut")}>
-                <LogOut />
-              </SubmitButton>
-            </form>
+          <div className="mx-auto w-full max-w-6xl px-4">
+            <AdminNav pendingPayments={pendingPayments ?? 0} />
           </div>
-        </div>
-        <div className="mx-auto w-full max-w-6xl px-4">
-          <AdminNav pendingPayments={pendingPayments ?? 0} />
-        </div>
-      </header>
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-        {children}
-      </main>
-    </div>
+        </header>
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+          {children}
+        </main>
+      </div>
+    </ClientMessages>
   );
 }

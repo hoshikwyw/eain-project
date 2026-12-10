@@ -379,7 +379,8 @@ const SENT = "/sent/.test(document.querySelector('.question [role=status]')?.tex
 
 try {
   start("visitor: home -> library -> template -> try it");
-  let ms = await b.goto("/");
+  // Public pages are Burmese at the plain address; English lives under /en.
+  let ms = await b.goto("/en");
   check("home loads", await b.exists("h1"), `${ms}ms`);
   check(
     "one h1 on the home page",
@@ -387,18 +388,21 @@ try {
   );
   check(
     "start a gift leads to the library",
-    (await b.click("^Start a gift")) && (await b.settle(), (await b.path()) === "/templates"),
+    (await b.click("^Start a gift")) && (await b.settle(), (await b.path()) === "/en/templates"),
   );
   check(
     "library shows template cards",
     (await b.evaluate("document.querySelectorAll('article[id^=template-]').length")) >= 8,
   );
+  // Counted rather than fixed, so a new template does not break the check.
+  const cards = "document.querySelectorAll('article[id^=template-]').length";
+  const allCards = await b.evaluate(cards);
   check(
     "the invitations chip narrows the list",
     (await b.click("^Invitations$", "button[aria-pressed]")) &&
-      (await b.waitFor("document.querySelectorAll('article[id^=template-]').length === 7", 4000)),
+      (await b.waitFor(`${cards} > 0 && ${cards} < ${allCards}`, 4000)),
   );
-  await b.goto("/templates/party-invitation");
+  await b.goto("/en/templates/party-invitation");
   check("template page names the template", (await b.text("h1")).includes("Party Invitation"));
   check(
     "try it opens the guest editor",

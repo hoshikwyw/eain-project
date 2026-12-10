@@ -51,3 +51,4 @@ next-env.d.ts
 
 # admin dev server build folder (scripts/dev.mjs admin)
 /.next-admin/
+/.next-build/
